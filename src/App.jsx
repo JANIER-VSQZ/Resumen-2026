@@ -80,9 +80,10 @@ export default function App() {
       )}
       {view === 'department-projects' && (
         <DepartmentProjectsPage
+          key={screen.department}
           department={screen.department}
           projects={getDepartmentProjects(projects, screen.department, mapFilters)}
-          hasFilters={Boolean(mapFilters.project || mapFilters.axis)}
+          hasFilters={Boolean((mapFilters.project || mapFilters.axis) && getDepartmentProjects(projects, screen.department).length)}
           period={content.period}
           features={mapFeatures}
           thumbnails={content.mapThumbnails.detail}

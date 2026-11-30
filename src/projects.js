@@ -24,16 +24,14 @@ export function buildProjectCatalog(projects) {
 }
 
 // Los filtros se aplican a la misma intervención para conservar su cobertura real.
-export function filterProjectCatalog(projects, filters) {
+export function filterProjectCatalog(projects, filters, includeEntry = () => true) {
   return projects.filter(project => !filters.project || project.id === filters.project).map(project => {
-    const entries = project.entries.filter(entry => !filters.axis || entry.project.axis === filters.axis);
+    const entries = project.entries.filter(entry => (!filters.axis || entry.project.axis === filters.axis) && includeEntry(entry));
     return summarizeProject(project, entries);
   }).filter(project => project.entries.length);
 }
 
-// Los filtros eligen los proyectos; el detalle conserva su contenido completo.
+// Cada actividad principal aparece en la ficha del primer departamento de su bloque.
 export function getDepartmentProjects(projects, department, filters = {}) {
-  const matchingIds = new Set(filterProjectCatalog(projects, filters)
-    .filter(project => project.departments.includes(department)).map(project => project.id));
-  return projects.filter(project => matchingIds.has(project.id));
+  return filterProjectCatalog(projects, filters, entry => entry.departments[0] === department);
 }

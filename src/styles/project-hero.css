@@ -174,9 +174,7 @@
   column-gap: 0.25em;
   row-gap: .1em;
 
-  font-size: clamp(3rem,
-      calc(360cqi / var(--text-length, 6)),
-      5rem);
+  font-size: clamp(1.75rem, calc(340cqi / var(--text-length, 6)), 5rem);
 }
 
 .project-hero-eyebrow,
@@ -234,7 +232,7 @@
   margin: var(--space-20) 0 0;
   justify-content: space-between;
   align-items: center;
-  width: 400px;
+  width: min(100%, 400px);
   gap: 2rem;
   padding: var(--space-20);
 }
@@ -300,4 +298,29 @@
   font-size: clamp(1.5rem, 2.2vw, 2rem);
   font-weight: var(--font-weight-bold);
   line-height: 1;
+}
+
+
+@media (max-width: 790px) {
+  .project-hero, .department-hero{
+    height: 90dvh;
+  }
+
+  .project-hero-title, .department-hero-title{
+    font-size: clamp(1.75rem, calc(340cqi / var(--text-length, 6)), 3rem);
+  }
+}
+
+@media (max-width: 450px) {
+  .project-hero, .department-hero{
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  
+
+  .project-hero-stats, .department-hero-stats{
+    gap: 0rem;
+    padding: var(--space-4);
+  } 
 }

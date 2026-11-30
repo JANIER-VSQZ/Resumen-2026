@@ -218,8 +218,8 @@
         },
         {
           "names": [
-            "Copán",
             "Lempira",
+            "Copán",
             "Intibucá"
           ],
           "axis": "Programas Municipales de Transparencia",
@@ -283,7 +283,7 @@
     },
     {
       "id": "promocionyprotecciondederechoshumanos",
-      "name": "Promoción y protección de derechos humanos.",
+      "name": "TROCAIRE",
       "verified": true,
       "demo": false,
       "beneficiaries": null,
@@ -293,7 +293,7 @@
             "La Paz",
             "Intibucá"
           ],
-          "axis": "Derechos Humanos",
+          "axis": "Promoción y protección de derechos humanos.",
           "summary": "Se fortalecieron las capacidades de organizaciones sociales, jóvenes, redes de mujeres y consejos indígenas lencas en derechos humanos, participación ciudadana e incidencia política, mediante espacios de formación y diálogo en La Paz e Intibucá. Asimismo, se brindó acompañamiento en la defensa de la tierra, el agua y el territorio, y protección a personas defensoras de derechos humanos en situaciones de riesgo.",
           "communities": [
             "Chinacla",
@@ -373,11 +373,11 @@
       "departments": [
         {
           "names": [
+            "Intibucá",
             "Copán",
             "Lempira",
             "Ocotepeque",
             "Santa Bárbara",
-            "Intibucá",
             "La Paz"
           ],
           "axis": "Compromiso para el Cambio para Personas Desfavorecidas.",
@@ -652,7 +652,7 @@
     },
     {
       "id": "trocairesur",
-      "name": "TROCAIRE SUR",
+      "name": "MPPD-SUR",
       "verified": true,
       "demo": false,
       "beneficiaries": null,

@@ -102,8 +102,8 @@ export default function MapPage({ project, period, features, thumbnails = {}, de
           {selectedDepartment && !departmentLocked && <button className="back" onClick={() => selectDepartment(null)}>Mostrar todos los departamentos</button>}
         </div>
         <div className="project-list">
-          {visibleEntries.map(({ id, project: record, departments: coverage }) => (
-            <ProjectSection key={id} project={record} period={period} location={selectedDepartment ? selectedDepartment : coverage.join(" · ")} headingLevel={embedded ? 4 : 3} onOpenPhoto={onOpenPhoto} embed={embedded} />
+          {visibleEntries.map(({ id, project: record, departments: coverage }, index) => (
+            <ProjectSection key={id} project={record} period={period} location={selectedDepartment ? selectedDepartment : coverage.join(" · ")} onOpenPhoto={onOpenPhoto} projectTitleId={embedded && index === 0 ? titleId : undefined} />
           ))}
         </div>
       </section>

@@ -89,17 +89,31 @@ test('overview filters can show all projects, match an activity across projects 
   assert.deepEqual(filterProjectCatalog([], {}), []);
 });
 
-test('department details select matching projects while preserving all their evidence and coverage', () => {
+test('each activity opens in its first listed department and keeps its full coverage', () => {
   const catalog = buildProjectCatalog([
-    project({ departments: [territory('Choluteca', { axis: 'Formación' }), territory('Choluteca', { axis: 'Organización' }), territory('Comayagua')] }),
+    project({ departments: [
+      territory('Choluteca', { axis: 'Formación' }),
+      territory('Choluteca', { axis: 'Organización' }),
+      territory('Comayagua', { axis: 'Redes' }),
+      territory('Santa Bárbara', { axis: 'Seguimiento' }),
+      territory('Copán', { names: ['Copán', 'Lempira', 'Intibucá'], axis: 'Programas Municipales de Transparencia' }),
+    ] }),
     project({ id: 'segundo', departments: [territory('Choluteca', { axis: 'Formación' })] }),
     project({ id: 'otro-departamento', departments: [territory('La Paz', { axis: 'Formación' })] }),
   ]);
   const result = getDepartmentProjects(catalog, 'Choluteca', { axis: 'Formación' });
   assert.deepEqual(result.map(project => project.id), ['actuah', 'segundo']);
-  assert.equal(result[0], catalog[0]);
-  assert.equal(result[0].entries.length, 3);
-  assert.deepEqual(result[0].departments, ['Choluteca', 'Comayagua']);
+  assert.equal(result[0].entries.length, 1);
+  assert.deepEqual(getDepartmentProjects(catalog, 'Choluteca')[0].entries.map(entry => entry.project.axis), ['Formación', 'Organización']);
+  assert.deepEqual(getDepartmentProjects(catalog, 'Comayagua')[0].entries.map(entry => entry.project.axis), ['Redes']);
+  assert.deepEqual(getDepartmentProjects(catalog, 'Santa Bárbara')[0].entries.map(entry => entry.project.axis), ['Seguimiento']);
+
+  const [shared] = getDepartmentProjects(catalog, 'Copán');
+  assert.deepEqual(shared.entries.map(entry => entry.project.axis), ['Programas Municipales de Transparencia']);
+  assert.deepEqual(shared.departments, ['Copán', 'Intibucá', 'Lempira']);
+  assert.deepEqual(getDepartmentProjects(catalog, 'Lempira'), []);
+  assert.deepEqual(getDepartmentProjects(catalog, 'Intibucá'), []);
+  assert.deepEqual(getDepartmentProjects(catalog, 'Choluteca', { axis: 'Redes' }), []);
   assert.equal(getDepartmentProjects(catalog, 'Choluteca', { project: 'segundo' }).length, 1);
   assert.deepEqual(getDepartmentProjects(catalog, 'Cortés'), []);
 });

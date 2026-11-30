@@ -35,10 +35,10 @@ test('missing projects and malformed links lead to the general map', () => {
   }
 });
 
-test('a department with one project opens its detail with the chosen department', () => {
+test('department clicks open the department page even when one project covers it', () => {
   const projects = [{ id: 'actuah', departments: ['Choluteca', 'Comayagua'] }, { id: 'derechos', departments: ['La Paz', 'Intibucá'] }];
-  assert.deepEqual(getDepartmentDestination(projects, 'Choluteca'), { view: 'map', selected: 'actuah', department: 'Choluteca' });
-  assert.deepEqual(getDepartmentDestination(projects, 'Intibucá'), { view: 'map', selected: 'derechos', department: 'Intibucá' });
+  assert.deepEqual(getDepartmentDestination(projects, 'Choluteca'), { view: 'department-projects', department: 'Choluteca' });
+  assert.deepEqual(getDepartmentDestination(projects, 'Intibucá'), { view: 'department-projects', department: 'Intibucá' });
 });
 
 test('departments with several projects or no projects open the department project page', () => {

@@ -16,6 +16,7 @@
   min-height: min(630px, 100svh);
   margin: 0 auto;
   padding: var(--space-10) 0 var(--space-10);
+  overflow: hidden;
 }
 
 .cover-copy {

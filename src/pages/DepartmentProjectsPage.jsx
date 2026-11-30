@@ -3,28 +3,18 @@ import { ChevronDown, FolderOpen, SlidersHorizontal } from 'lucide-react';
 import MapPage from './MapPage';
 import TerritoryMap from '../components/map/TerritoryMap';
 
-export default function DepartmentProjectsPage({ department, projects, hasFilters, period, features, thumbnails, onOpenPhoto, onClearFilters, onBack, onHome }) {
+export default function DepartmentProjectsPage({ department, projects: departmentProjects, hasFilters, period, features, thumbnails, onOpenPhoto, onClearFilters, onBack, onHome }) {
   const [selectedProject, setSelectedProject] = useState('');
   const [hovered, setHovered] = useState(null);
   const selectId = useId();
 
-  const departmentProjects = useMemo(() => projects.filter(project =>
-    project.entries.some(entry => entry.departments.includes(department))
-  ), [projects, department]);
   const visibleProjects = selectedProject
     ? departmentProjects.filter(project => project.id === selectedProject)
     : departmentProjects;
-  const entries = visibleProjects.flatMap(project =>
-    project.entries.filter(entry => entry.departments.includes(department))
-  );
   const heroPhoto = useMemo(() => {
-    const photos = departmentProjects
-      .flatMap(project => project.entries
-        .filter(entry => entry.departments.includes(department))
-        .flatMap(entry => entry.project.photos || []))
-      .filter(photo => photo.src);
+    const photos = departmentProjects.flatMap(project => project.photos).filter(photo => photo.src);
     return photos.length ? photos[Math.floor(Math.random() * photos.length)] : null;
-  }, [department, departmentProjects]);
+  }, [departmentProjects]);
   const visibleDepartments = [department];
   const matches = name => visibleDepartments.includes(name);
   const mapDepartments = Object.fromEntries(visibleDepartments.map(name => {
@@ -36,8 +26,8 @@ export default function DepartmentProjectsPage({ department, projects, hasFilter
       projects: projectsInDepartment,
     }];
   }));
-  const activities = entries.reduce((count, entry) => count + entry.project.activities.length, 0);
-  const photos = entries.reduce((count, entry) => count + entry.project.photos.length, 0);
+  const activities = visibleProjects.reduce((count, project) => count + project.activityCount, 0);
+  const photos = visibleProjects.reduce((count, project) => count + project.photos.length, 0);
 
   useEffect(() => {
     if (selectedProject && !departmentProjects.some(project => project.id === selectedProject)) {
@@ -50,7 +40,7 @@ export default function DepartmentProjectsPage({ department, projects, hasFilter
       className="projectsview department-projects-page"
       id="main-content"
       tabIndex={-1}
-      aria-labelledby="page-title"
+      aria-labelledby={departmentProjects.length ? 'page-title' : 'department-empty-title'}
       data-department-projects={department}
     >
       <nav className="department-project-nav" aria-label="Navegación del departamento">
@@ -134,7 +124,6 @@ export default function DepartmentProjectsPage({ department, projects, hasFilter
                 embedded
                 departmentLocked
                 hideMap
-                department={department}
                 project={project}
                 period={period}
                 features={features}
@@ -147,19 +136,11 @@ export default function DepartmentProjectsPage({ department, projects, hasFilter
       ) : (
         <div className="gallery-empty" role="status">
           <FolderOpen size={32} aria-hidden="true" />
-          <strong>
-            {hasFilters
-              ? 'No hay proyectos con estos filtros'
-              : 'Todavía no hay proyectos publicados en ' + department}
-          </strong>
-          <p>
-            {hasFilters
-              ? 'Muestra todos los proyectos del departamento o vuelve al mapa para cambiar la selección.'
-              : 'Vuelve al mapa para explorar los departamentos con proyectos.'}
-          </p>
+          <strong id="department-empty-title">No hay actividades para consultar desde {department}{hasFilters ? ' con estos filtros' : ''}</strong>
+          <p>Las actividades compartidas se muestran en uno de sus departamentos. Desde el listado del mapa puedes ver cada proyecto completo.</p>
           {hasFilters && (
             <button className="back" onClick={onClearFilters}>
-              Mostrar todos los proyectos del departamento
+              Limpiar filtros
             </button>
           )}
         </div>

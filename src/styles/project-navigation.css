@@ -339,17 +339,9 @@
     width: 100%;
   }
 
-  .project-hero-content {
-    width: 52%;
-  }
-
   .project-map-overview {
     grid-template-columns: 1fr;
     height: auto;
-  }
-
-  .project-coverage {
-    padding: var(--space-20);
   }
 
   .project-totals {
@@ -363,11 +355,6 @@
 
 @media (max-width: 640px) {
 
-  .projectsview,
-  .project-map-page {
-    padding: var(--space-20) var(--space-16) var(--space-28);
-  }
-
   .project-page-nav {
     grid-template-columns: clamp(48px, 15vw, 64px) minmax(0, 1fr) 72px;
     padding-right: var(--space-60);
@@ -380,14 +367,8 @@
   }
 
   .project-hero {
-     min-height: 420px;
-    align-items: flex-end;
-    flex-direction: column;
-    height: fit-content;
-  }
 
-  .project-hero-map .honduras-map {
-    transform: scale(1.1);
+    height: fit-content;
   }
 
   .project-hero-content {
@@ -399,15 +380,6 @@
 
   .project-hero-brand {
     width: 100%;
-  }
-
-  .project-hero-title {
-    font-size: clamp(2rem, 10vw, 3.25rem);
-  }
-
-  .project-hero-stats {
-    gap: var(--space-10) var(--space-12);
-    margin-top: var(--space-16);
   }
 
   .project-hero-stats dt {
