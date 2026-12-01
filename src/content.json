@@ -1019,7 +1019,9 @@
           ],
           "axis": "Gobernanza democrática, participación juvenil y resiliencia territorial en Nahuaterique.",
           "summary": "Se fortalecieron las capacidades de participación ciudadana, gobernanza local y conciencia ambiental en Nahuaterique, promoviendo el diálogo, la construcción colectiva de soluciones, el ejercicio de la democracia y la conservación de la biodiversidad para contribuir al desarrollo sostenible del territorio.",
-          "communities": ["Nahuaterique"],
+          "communities": [
+            "Nahuaterique"
+          ],
           "activities": [
             "Academia de política Verde: La academia permitio aprender atravez del dialogo, el conocimiento, el trabajo en equipo y desde la practica a construir respuestas colectivas a los desafios de Nahuaterique, aprendiendo que la democracia puede practicarse desde la convivencia cotidiana.",
             "Territorios Vivos Eco Democracias: Se impulsó el proyecto para la municipalización del territorio, meta que llevan buscando desde 1992. Ademas de promover la conciencia ambiental y el manejo, cuidado y conservación de sus bienes comunes."
@@ -1102,9 +1104,110 @@
               "featured": false
             }
           ],
-          "videos":{
+          "videos": {
             "srcVideo": "https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1010513578771013%2F&show_text=false&width=560&t=0"
           }
+        }
+      ]
+    },
+    {
+      "id": "scp-ppm",
+      "name": "SCP-PPM",
+      "verified": true,
+      "demo": false,
+      "beneficiaries": null,
+      "departments": [
+        {
+          "names": [
+            "Ocotepeque"
+          ],
+          "axis": "Incidencia ante la Crisis Migratoria en el Occidente de Honduras.",
+          "summary": "",
+          "communities": ["Santa Fe", "Sinuapa", "Ocotepeque", "La Labor"],
+          "activities": [
+            "Implementacion del Fondo de Apalancamiento:Se impulsó la implementación del Fondo de Apalancamiento para apoyar iniciativas locales, fortalecer la participación ciudadana y la organización comunitaria, promoviendo el protagonismo de los actores territoriales en la generación de oportunidades y el fortalecimiento del arraigo territorial frente a las causas estructurales de la migración irregular.",
+            "Conformación de la Red Multiactor en el departamento de Ocotepeque: Se fortaleció la articulación de actorores locales, las capacidades de incidencia y el dialogo ocn las autoridades para la atencion de la poblacion retornada, la prevención de la migración irregular y la generacón de oportunidades de desarrollo local. Asimismo se inició la contrucción participativa de su identidad organizativa y planificación estratégica para garantizar la sostenibilidad del trabajo territorial.",
+            "Desarrollo del proceso de muralismo comunitario: Se impulsó el muralismo comunitario en Ocotepeque como estrategia de sensibilización sobre la migración irregular, promoviendo la participación ciudadana, la identidad local y el arraigo territorial mediante la expresión artística en espacios públicos.",
+            "Foro internacional ''Por una Gobernaza Migratoria con Soluciones Duraderas Desde los Gobiernos Locales'': Se participó en un espacio de diálogo nacional e internacional sobre gobernanza migratoria, visibilizando los desafíos de la población hondureña, compartiendo experiencias del trabajo territorial y promoviendo respuestas locales orientadas a la protección de los derechos humanos y la prevención de la migración irregular." 
+          ],
+          "achievements": [
+            "Fortalecimiento de iniciativas territoriales mediante el Fondo de Apalancamiento: Se fortalecieron las capacidades de gestión, liderazgo y participación de organizaciones y actores locales mediante el Fondo de Apalancamiento Territorial, impulsando iniciativas comunitarias que generan oportunidades de desarrollo, fortalecen el arraigo territorial y promueven alternativas frente a la crisis migratoria.",
+            "Conformación y fortalecimiento de la Red Multiactor para la incidencia territorial: Se avanzó en la conformación de la Red Multiactor, fortaleciendo la articulación territorial, la incidencia colectiva y el diálogo con las autoridades locales para impulsar respuestas integrales frente a la crisis migratoria, promover la protección de los derechos humanos y generar oportunidades de desarrollo comunitario."
+          ],
+          "photos": [
+            {
+              "src": "/FotosProyectos/scp-ppm_1.jpg",
+              "community": "-",
+              "date": "-",
+              "description": "Implementación del Fondo de Apalancamiento",
+              "thumbnail": "",
+              "width": 1600,
+              "height": 1067,
+              "thumbnailWidth": 600,
+              "id": "scp-ppm-Proyecto-1-foto-1",
+              "featured": false
+            },
+            {
+              "src": "/FotosProyectos/scp-ppm_2.jpg",
+              "community": "-",
+              "date": "-",
+              "description": "Conformación de la Red Multiactor en el departamento de Ocotepeque.",
+              "thumbnail": "",
+              "width": 1600,
+              "height": 1067,
+              "thumbnailWidth": 600,
+              "id": "scp-ppm-Proyecto-1-foto-2",
+              "featured": false
+            },
+            {
+              "src": "/FotosProyectos/scp-ppm_3.jpg",
+              "community": "-",
+              "date": "-",
+              "description": "Desarrollo del proceso de muralismo comunitario.",
+              "thumbnail": "",
+              "width": 1600,
+              "height": 1067,
+              "thumbnailWidth": 600,
+              "id": "scp-ppm-Proyecto-1-foto-3",
+              "featured": false
+            },
+            {
+              "src": "/FotosProyectos/scp-ppm-3_2.jpg",
+              "community": "-",
+              "date": "-",
+              "description": "Desarrollo del proceso de muralismo comunitario.",
+              "thumbnail": "",
+              "width": 1600,
+              "height": 1067,
+              "thumbnailWidth": 600,
+              "id": "scp-ppm-Proyecto-1-foto-1",
+              "featured": false
+            },
+            {
+              "src": "/FotosProyectos/scp-ppm-3_3.jpg",
+              "community": "-",
+              "date": "-",
+              "description": "Desarrollo del proceso de muralismo comunitario.",
+              "thumbnail": "",
+              "width": 1600,
+              "height": 1067,
+              "thumbnailWidth": 600,
+              "id": "scp-ppm-Proyecto-1-foto-1",
+              "featured": false
+            },
+            {
+              "src": "/FotosProyectos/scp-ppm-3_4.jpg",
+              "community": "-",
+              "date": "-",
+              "description": "Desarrollo del proceso de muralismo comunitario.",
+              "thumbnail": "",
+              "width": 1600,
+              "height": 1067,
+              "thumbnailWidth": 600,
+              "id": "scp-ppm-Proyecto-1-foto-1",
+              "featured": false
+            }
+          ]
         }
       ]
     }
