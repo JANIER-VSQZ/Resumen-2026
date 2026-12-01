@@ -23,7 +23,7 @@ export default function GalleryPhoto({ photo, onClick, featured }) {
         {!photo.src || failed ? <PhotoPlaceholder photo={photo} as={interactive ? 'span' : 'div'} /> : <img
           src={photo.thumbnail || photo.src}
           srcSet={responsive ? `${photo.thumbnail} ${photo.thumbnailWidth}w, ${photo.src} ${photo.width}w` : undefined}
-          sizes={responsive ? '(max-width: 900px) 45vw, (max-width: 1200px) 30vw, 22vw' : undefined}
+          sizes={responsive ? '(max-width: 540px) calc(100vw - 48px), (max-width: 900px) 45vw, 35vw' : undefined}
           alt={photo.description || photo.community || 'Fotografía institucional'}
           loading={featured ? 'eager' : 'lazy'}
           decoding="async"

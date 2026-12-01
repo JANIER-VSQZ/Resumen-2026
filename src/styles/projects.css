@@ -46,10 +46,10 @@
   align-self: stretch;
   min-width: 0;
   min-height: 0;
-  /* La galería define la altura de la fila; el texto se desplaza dentro. */
+  /* La galería fija la altura de la fila. */
   contain: size;
   overflow-y: auto;
-  padding: var(--space-20);
+  padding: clamp(var(--space-14), 1.5vw, var(--space-20));
   border: var(--border-default);
   border-radius: var(--radius-16);
   background: var(--color-white);
@@ -200,14 +200,13 @@
 @media (max-width: 900px) {
 
   .project-layout {
-    grid-template-columns: 1fr;
-    grid-template-areas: 'information' 'gallery';
-    gap: var(--space-18);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'gallery' 'information';
   }
 
   .project-info {
     contain: none;
-    overflow-y: visible;
+    overflow: visible;
     padding: var(--space-16) var(--space-18);
   }
 

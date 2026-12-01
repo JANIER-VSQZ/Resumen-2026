@@ -202,7 +202,7 @@
 .video-layout {
   display: grid;
   place-items: center;
-  width: min(100%, 1040px);
+  width: min(90%, 2500px);
   margin: var(--space-24) auto 0;
   padding: clamp(var(--space-10), 2vw, var(--space-20));
   border: var(--border-default);
@@ -213,7 +213,7 @@
 .video-container {
   position: relative;
   width: 100%;
-  max-width: 960px;
+  max-width: 2400px;
   overflow: hidden;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-16);

@@ -15,9 +15,8 @@ export default function ProjectSection({ project, period, location, headingLevel
         <Heading className="project-section-title" id={id + '-title'}>{location}</Heading>
       </header>
       <div className="project-layout">
-        <ProjectInformation project={project} />
         <ProjectGallery photos={project.photos} id={id + '-gallery'} onOpenPhoto={onOpenPhoto} />
-
+        <ProjectInformation project={project} />
       </div>
       {project.videos?.srcVideo && (
         <section className="video-layout" aria-label={'Video de ' + project.name}>
