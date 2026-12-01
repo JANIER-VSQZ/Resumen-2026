@@ -34,4 +34,6 @@ export function filterProjectCatalog(projects, filters, includeEntry = () => tru
 // Cada actividad principal aparece en la ficha del primer departamento de su bloque.
 export function getDepartmentProjects(projects, department, filters = {}) {
   return filterProjectCatalog(projects, filters, entry => entry.departments[0] === department);
+  /*const entry = project.entries.find(entry => entry.departments.includes(department));
+    return summarizeProject(project, [entry]);*/
 }

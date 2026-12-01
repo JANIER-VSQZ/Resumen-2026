@@ -731,7 +731,7 @@
             }
           ],
           "videos": {
-            "srcVideo": "https://www.youtube.com/embed/Imeq3GeRttw"
+            "srcVideo": ""
           }
         }
       ]
@@ -917,7 +917,10 @@
               "id": "trokaire-Proyecto-1-foto-1",
               "featured": false
             }
-          ]
+          ],
+          "videos": {
+            "srcVideo": "https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2023958358292499%2F&show_text=false&width=560&t=0"
+          }
         }
       ]
     },
@@ -1002,6 +1005,108 @@
           ]
         }
       ]
+    },
+    {
+      "id": "heinrichboll",
+      "name": "Heinrich böll",
+      "verified": true,
+      "demo": false,
+      "beneficiaries": null,
+      "departments": [
+        {
+          "names": [
+            "La Paz"
+          ],
+          "axis": "Gobernanza democrática, participación juvenil y resiliencia territorial en Nahuaterique.",
+          "summary": "Se fortalecieron las capacidades de participación ciudadana, gobernanza local y conciencia ambiental en Nahuaterique, promoviendo el diálogo, la construcción colectiva de soluciones, el ejercicio de la democracia y la conservación de la biodiversidad para contribuir al desarrollo sostenible del territorio.",
+          "communities": ["Nahuaterique"],
+          "activities": [
+            "Academia de política Verde: La academia permitio aprender atravez del dialogo, el conocimiento, el trabajo en equipo y desde la practica a construir respuestas colectivas a los desafios de Nahuaterique, aprendiendo que la democracia puede practicarse desde la convivencia cotidiana.",
+            "Territorios Vivos Eco Democracias: Se impulsó el proyecto para la municipalización del territorio, meta que llevan buscando desde 1992. Ademas de promover la conciencia ambiental y el manejo, cuidado y conservación de sus bienes comunes."
+          ],
+          "achievements": [
+            "Se fortalecieron las capacidades de diálogo, trabajo en equipo y construcción colectiva de soluciones frente a los desafíos de Nahuaterique, promoviendo el ejercicio de la democracia desde la convivencia cotidiana.",
+            "Se impulsaron acciones orientadas a la municipalización del territorio, una aspiración histórica de sus comunidades desde 1992."
+          ],
+          "photos": [
+            {
+              "src": "/FotosProyectos/HB_Nahuaterique_1.jpeg",
+              "community": "-",
+              "date": "-",
+              "description": "-",
+              "thumbnail": "",
+              "width": 1600,
+              "height": 1067,
+              "thumbnailWidth": 600,
+              "id": "Nahuaterique-Proyecto-1-foto-1",
+              "featured": false
+            },
+            {
+              "src": "/FotosProyectos/HB_Nahuaterique_2.jpeg",
+              "community": "-",
+              "date": "-",
+              "description": "-",
+              "thumbnail": "",
+              "width": 1600,
+              "height": 1067,
+              "thumbnailWidth": 600,
+              "id": "Nahuaterique-Proyecto-1-foto-1",
+              "featured": false
+            },
+            {
+              "src": "/FotosProyectos/HB_Nahuaterique_3.jpeg",
+              "community": "-",
+              "date": "-",
+              "description": "-",
+              "thumbnail": "",
+              "width": 1600,
+              "height": 1067,
+              "thumbnailWidth": 600,
+              "id": "Nahuaterique-Proyecto-1-foto-1",
+              "featured": false
+            },
+            {
+              "src": "/FotosProyectos/HB_Nahuaterique_4.jpeg",
+              "community": "-",
+              "date": "-",
+              "description": "-",
+              "thumbnail": "",
+              "width": 1600,
+              "height": 1067,
+              "thumbnailWidth": 600,
+              "id": "Nahuaterique-Proyecto-1-foto-1",
+              "featured": false
+            },
+            {
+              "src": "/FotosProyectos/HB_Nahuaterique_5.jpeg",
+              "community": "-",
+              "date": "-",
+              "description": "-",
+              "thumbnail": "",
+              "width": 1600,
+              "height": 1067,
+              "thumbnailWidth": 600,
+              "id": "Nahuaterique-Proyecto-1-foto-1",
+              "featured": false
+            },
+            {
+              "src": "/FotosProyectos/HB_Nahuaterique_6.jpeg",
+              "community": "-",
+              "date": "-",
+              "description": "-",
+              "thumbnail": "",
+              "width": 1600,
+              "height": 1067,
+              "thumbnailWidth": 600,
+              "id": "Nahuaterique-Proyecto-1-foto-1",
+              "featured": false
+            }
+          ],
+          "videos":{
+            "srcVideo": "https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1010513578771013%2F&show_text=false&width=560&t=0"
+          }
+        }
+      ]
     }
   ],
   "mapThumbnails": {
@@ -1025,9 +1130,7 @@
       "Valle": "/fotosMapaCover/thumb-valle.JPG",
       "Yoro": "/fotosMapaCover/thumb-yoro.jpg"
     },
-    "interactive": {
-    },
-    "detail": {
-    }
+    "interactive": {},
+    "detail": {}
   }
 }
