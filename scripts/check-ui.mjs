@@ -10,7 +10,6 @@ import { buildProjectCatalog, getDepartmentProjects } from '../src/projects.js';
 import { getDepartmentDestination, getScreenHref } from '../src/navigation.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const desktop = process.argv.includes('--desktop');
 const work = await mkdtemp(path.join(tmpdir(), 'asonog-ui-'));
 const profile = path.join(work, 'profile');
 let server, browser, ws, browserError, captureFailure, closeBrowser;
@@ -18,17 +17,14 @@ let stderr = '';
 const pending = new Map();
 const keepAlive = setInterval(() => {}, 1000);
 try {
-  const executable = desktop ? path.resolve(root, process.argv.slice(2).find(argument => /\.exe$/i.test(argument)) || 'release/ASONOG-proyectos-2026.exe') : process.env.ASONOG_TEST_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+  const executable = process.env.ASONOG_TEST_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
   await access(executable);
-  let origin;
-  if (!desktop) {
-    const { createServer } = await import('vite');
-    server = await createServer({ root, server: { host: '127.0.0.1', port: 0, watch: { ignored: ['**/release/**', '**/dist/**'] } } });
-    await server.listen(); origin = 'http://127.0.0.1:' + server.httpServer.address().port;
-  }
-  const environment = { ...process.env }; delete environment.ELECTRON_RUN_AS_NODE;
-  const args = ['--remote-debugging-port=0', '--user-data-dir=' + profile, ...(desktop ? ['--hidden'] : ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', 'about:blank'])];
-  browser = spawn(executable, args, { cwd: desktop ? work : root, windowsHide: true, env: environment, stdio: ['ignore', 'ignore', 'pipe'] });
+  const { createServer } = await import('vite');
+  server = await createServer({ root, server: { host: '127.0.0.1', port: 0, watch: { ignored: ['**/release/**', '**/dist/**'] } } });
+  await server.listen();
+  const origin = 'http://127.0.0.1:' + server.httpServer.address().port;
+  const args = ['--remote-debugging-port=0', '--user-data-dir=' + profile, '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', 'about:blank'];
+  browser = spawn(executable, args, { cwd: root, windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
   browser.stderr.on('data', chunk => { stderr += chunk; });
   browser.once('error', error => { browserError = error; });
   let endpoint;
@@ -54,8 +50,8 @@ try {
     if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') errors.push(message.params.args.map(argument => argument.value || argument.description).join(' '));
     if (message.method === 'Network.requestWillBeSent') {
       const url = message.params.request.url;
-      if (/^https?:/.test(url) && (!origin || !url.startsWith(origin + '/'))) {
-        if (!desktop && message.params.type === 'Image') remoteImageRequests.push(url);
+      if (/^https?:/.test(url) && !url.startsWith(origin + '/')) {
+        if (message.params.type === 'Image') remoteImageRequests.push(url);
         else remoteRequests.push(url);
       }
     }
@@ -73,7 +69,7 @@ try {
   let target;
   for (let attempt = 0; attempt < 100; attempt++) {
     const { targetInfos } = await send('Target.getTargets');
-    target = targetInfos.find(target => target.type === 'page' && (!desktop || target.url.startsWith('asonog://app/')));
+    target = targetInfos.find(target => target.type === 'page');
     if (target) break;
     await new Promise(resolve => setTimeout(resolve, 100));
   }
@@ -92,7 +88,7 @@ try {
     }
     throw Error('Condition not met: ' + expression);
   };
-  const settle = () => evaluate(desktop ? 'new Promise(resolve => setTimeout(resolve, 50))' : 'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
+  const settle = () => evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
   const click = async selector => {
     await evaluate(`(() => { const element = document.querySelector(${JSON.stringify(selector)}); if (!element) throw Error('Missing element: ' + ${JSON.stringify(selector)}); element.focus({preventScroll:true}); if (typeof element.click === 'function') element.click(); else element.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:0})); })()`);
     await settle();
@@ -118,20 +114,13 @@ try {
     await command('Page.reload');
     await waitFor("document.documentElement.dataset.checkReload !== 'pending' && (" + ready + ")");
   };
-  // Hidden Electron windows do not expose a screenshot surface on Windows.
-  // Visual screenshots come from the web run; desktop checks use the same DOM/layout assertions.
-  const screenshot = async name => { if (desktop) return; await settle(); const { data } = await command('Page.captureScreenshot', { format: 'png' }); await writeFile(path.join(work, name + '.png'), Buffer.from(data, 'base64')); };
+  const screenshot = async name => { await settle(); const { data } = await command('Page.captureScreenshot', { format: 'png' }); await writeFile(path.join(work, name + '.png'), Buffer.from(data, 'base64')); };
   captureFailure = async () => { console.error('Screenshots:', work); console.error('Console:', JSON.stringify(errors)); console.error('Exceptions:', JSON.stringify(exceptions)); await screenshot('failure'); };
   await command('Page.enable'); await command('Runtime.enable'); await command('Network.enable');
   await viewport(1366, 768);
-  if (!desktop) await command('Page.navigate', { url: origin });
+  await command('Page.navigate', { url: origin });
   await waitFor("document.querySelectorAll('.preview-department').length === 18");
   await evaluate('document.fonts.ready');
-  if (desktop) {
-    await command('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
-    await reload();
-    assert.equal(await evaluate('navigator.onLine'), false);
-  }
   await screenshot('cover-desktop');
   const content = normalizeContent(JSON.parse(await readFile(path.join(root, 'src/content.json'), 'utf8')));
   // Old per-computer edits must not override the manually maintained project files.
@@ -165,7 +154,7 @@ try {
       if (!await evaluate('!!document.querySelector(' + JSON.stringify(other) + ')')) continue;
       await click(other); await press('Enter'); await press(' ');
       assert.deepEqual(await snapshot(), before, 'Disabled map regions and capsules must not change the department or evidence.');
-      if (pointer && !desktop) {
+      if (pointer) {
         await evaluate('document.querySelector(' + JSON.stringify(root + ' .map-panel') + ').scrollIntoView({block:"center"})');
         const tap = await evaluate("(()=>{const path=document.querySelector(" + JSON.stringify(other + ' .department-hit-area') + ");const box=path.getBBox();for(let row=1;row<10;row++)for(let col=1;col<10;col++){const point=new DOMPoint(box.x+box.width*col/10,box.y+box.height*row/10);if(path.isPointInFill(point)){const screen=point.matrixTransform(path.getScreenCTM());return {x:screen.x,y:screen.y}}}})()");
         assert.ok(tap);
@@ -192,7 +181,7 @@ try {
   ].filter(Boolean);
   for (const src of imageSources) {
     if (src.startsWith('/') && !src.startsWith('//')) assert.equal(await evaluate('fetch(' + JSON.stringify(src) + ').then(response=>response.ok)'), true, src);
-    else assert.ok(src.startsWith('data:image/') || (!desktop && /^https?:\/\//i.test(src)));
+    else assert.ok(src.startsWith('data:image/') || /^https?:\/\//i.test(src));
   }
   const coverImages = Object.values(content.mapThumbnails.cover).filter(Boolean).length;
   assert.equal(await evaluate("document.querySelectorAll('.preview-department image').length"), coverImages, 'The cover must retain its own thumbnails.');
@@ -338,17 +327,15 @@ try {
     await assertDepartmentLocked(name);
     await click('.project-page-nav .back'); await assertScreen('projects');
     await assertOverviewDepartmentCleared();
-    if (!desktop) {
-      const tap = await evaluate("(()=>{const path=document.querySelector('.department.has-content .department-hit-area');const box=path.getBBox();for(let row=1;row<10;row++)for(let col=1;col<10;col++){const point=new DOMPoint(box.x+box.width*col/10,box.y+box.height*row/10);if(path.isPointInFill(point)){const screen=point.matrixTransform(path.getScreenCTM());return {x:screen.x,y:screen.y,name:path.closest('[data-department]').dataset.department}}}})()");
-      assert.ok(tap);
-      await command('Input.dispatchMouseEvent', { type: 'mouseMoved', x: tap.x, y: tap.y });
-      await command('Input.dispatchMouseEvent', { type: 'mousePressed', x: tap.x, y: tap.y, button: 'left', clickCount: 1 });
-      await command('Input.dispatchMouseEvent', { type: 'mouseReleased', x: tap.x, y: tap.y, button: 'left', clickCount: 1 });
-      await settle();
-      await assertDepartmentDestination(tap.name);
-      await click('.project-page-nav .back'); await assertScreen('projects');
-      await assertOverviewDepartmentCleared();
-    }
+    const tap = await evaluate("(()=>{const path=document.querySelector('.department.has-content .department-hit-area');const box=path.getBBox();for(let row=1;row<10;row++)for(let col=1;col<10;col++){const point=new DOMPoint(box.x+box.width*col/10,box.y+box.height*row/10);if(path.isPointInFill(point)){const screen=point.matrixTransform(path.getScreenCTM());return {x:screen.x,y:screen.y,name:path.closest('[data-department]').dataset.department}}}})()");
+    assert.ok(tap);
+    await command('Input.dispatchMouseEvent', { type: 'mouseMoved', x: tap.x, y: tap.y });
+    await command('Input.dispatchMouseEvent', { type: 'mousePressed', x: tap.x, y: tap.y, button: 'left', clickCount: 1 });
+    await command('Input.dispatchMouseEvent', { type: 'mouseReleased', x: tap.x, y: tap.y, button: 'left', clickCount: 1 });
+    await settle();
+    await assertDepartmentDestination(tap.name);
+    await click('.project-page-nav .back'); await assertScreen('projects');
+    await assertOverviewDepartmentCleared();
   }
   for (const [width, height] of [[1366, 768], [1024, 600], [820, 768], [390, 844], [320, 667]]) {
     await viewport(width, height);
@@ -360,10 +347,7 @@ try {
     assert.ok(layout.panelTop >= -1 && layout.panelBottom <= height + 1, 'Filters should remain within the viewport.');
     layouts.push(layout);
   }
-  // Los avisos de media query pueden esperar un fotograma en Electron oculto.
-  // El plegado automático se verifica en web; el botón se comprueba en ambos.
-  if (!desktop) assert.equal(await evaluate("document.querySelector('#overview-project-results').hidden"), true);
-  if (await evaluate("!document.querySelector('#overview-project-results').hidden")) await click('.overview-results-toggle');
+  assert.equal(await evaluate("document.querySelector('#overview-project-results').hidden"), true);
   await viewport(390, 844);
   await screenshot('general-map-mobile');
   await click('.overview-results-toggle');
@@ -430,7 +414,7 @@ try {
     await assertOverviewDepartmentCleared();
   }
 
-  let mapPinchZoom = desktop ? null : false;
+  let mapPinchZoom = false;
   if (projects.length) {
     const project = projects[0];
     await click('[data-project-link="' + project.id + '"]'); await assertScreen('map', project.id);
@@ -447,35 +431,29 @@ try {
     assert.notEqual(await evaluate("document.querySelector('.honduras-map').getAttribute('viewBox')"), zoomed);
     assert.equal(await evaluate("document.querySelectorAll('.project-section').length"), project.entries.length, 'Dragging should not select a territory.');
     await click('[aria-label="Mostrar todo Honduras"]');
-    // El clic físico se comprueba en web; Electron oculto no actualiza de forma
-    // fiable su superficie de hit testing después de desplazar el documento.
-    if (!desktop) {
-      const tap = await evaluate("(()=>{const path=document.querySelector('.is-project-location .department-hit-area');const box=path.getBBox();for(let row=1;row<10;row++)for(let col=1;col<10;col++){const point=new DOMPoint(box.x+box.width*col/10,box.y+box.height*row/10);if(path.isPointInFill(point)){const screen=point.matrixTransform(path.getScreenCTM());return {x:screen.x,y:screen.y,name:path.closest('[data-department]').dataset.department}}}})()");
-      assert.ok(tap, 'An active department should have a selectable area.');
-      await command('Input.dispatchMouseEvent', { type: 'mouseMoved', x: tap.x, y: tap.y });
-      await command('Input.dispatchMouseEvent', { type: 'mousePressed', x: tap.x, y: tap.y, button: 'left', clickCount: 1 });
-      await command('Input.dispatchMouseEvent', { type: 'mouseReleased', x: tap.x, y: tap.y, button: 'left', clickCount: 1 });
-      await settle();
-      assert.equal(await evaluate("document.querySelector('.department.is-selected')?.dataset.department"), tap.name, 'Mouse selection should show the chosen territory.');
-      await evaluate("location.hash=" + JSON.stringify(getScreenHref({ view: 'map', selected: project.id })));
-      await waitFor("!document.querySelector('.department.is-selected')");
-    }
+    const tap = await evaluate("(()=>{const path=document.querySelector('.is-project-location .department-hit-area');const box=path.getBBox();for(let row=1;row<10;row++)for(let col=1;col<10;col++){const point=new DOMPoint(box.x+box.width*col/10,box.y+box.height*row/10);if(path.isPointInFill(point)){const screen=point.matrixTransform(path.getScreenCTM());return {x:screen.x,y:screen.y,name:path.closest('[data-department]').dataset.department}}}})()");
+    assert.ok(tap, 'An active department should have a selectable area.');
+    await command('Input.dispatchMouseEvent', { type: 'mouseMoved', x: tap.x, y: tap.y });
+    await command('Input.dispatchMouseEvent', { type: 'mousePressed', x: tap.x, y: tap.y, button: 'left', clickCount: 1 });
+    await command('Input.dispatchMouseEvent', { type: 'mouseReleased', x: tap.x, y: tap.y, button: 'left', clickCount: 1 });
+    await settle();
+    assert.equal(await evaluate("document.querySelector('.department.is-selected')?.dataset.department"), tap.name, 'Mouse selection should show the chosen territory.');
+    await evaluate("location.hash=" + JSON.stringify(getScreenHref({ view: 'map', selected: project.id })));
+    await waitFor("!document.querySelector('.department.is-selected')");
     for (const key of ['Enter', ' ']) {
       await focus('.is-project-location'); await press(key);
       assert.equal(await evaluate("!!document.querySelector('.department.is-selected')"), true, 'Keyboard selection failed: ' + key);
       assert.equal(await evaluate("document.activeElement === document.querySelector('.project-evidence')"), true, 'Selecting a department must focus its activities and photographs.');
       await click('.project-evidence-heading .back');
     }
-    if (!desktop) {
-      await viewport(390, 844); await evaluate("document.querySelector('.map-panel').scrollIntoView({block:'center'})");
-      const pinch = await evaluate("(()=>{const box=document.querySelector('.honduras-map').getBoundingClientRect();return {x:box.x+box.width/2,y:box.y+box.height/2};})()");
-      await command('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ id: 1, x: pinch.x - 35, y: pinch.y }, { id: 2, x: pinch.x + 35, y: pinch.y }] });
-      await command('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ id: 1, x: pinch.x - 65, y: pinch.y }, { id: 2, x: pinch.x + 65, y: pinch.y }] });
-      await command('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-      await settle();
-      assert.notEqual(await evaluate("document.querySelector('.honduras-map').getAttribute('viewBox')"), original);
-      mapPinchZoom = true;
-    }
+    await viewport(390, 844); await evaluate("document.querySelector('.map-panel').scrollIntoView({block:'center'})");
+    const pinch = await evaluate("(()=>{const box=document.querySelector('.honduras-map').getBoundingClientRect();return {x:box.x+box.width/2,y:box.y+box.height/2};})()");
+    await command('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ id: 1, x: pinch.x - 35, y: pinch.y }, { id: 2, x: pinch.x + 35, y: pinch.y }] });
+    await command('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ id: 1, x: pinch.x - 65, y: pinch.y }, { id: 2, x: pinch.x + 65, y: pinch.y }] });
+    await command('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await settle();
+    assert.notEqual(await evaluate("document.querySelector('.honduras-map').getAttribute('viewBox')"), original);
+    mapPinchZoom = true;
     await click('[aria-label="Mostrar todo Honduras"]'); await screenshot('project-map-mobile');
     await click('.is-project-location');
     assert.equal(await evaluate("!!document.querySelector('.department.is-selected')"), true);
@@ -493,8 +471,8 @@ try {
   assert.deepEqual(remoteRequests, [], 'Unexpected remote requests.');
   assert.deepEqual(exceptions, [], 'JavaScript exceptions.');
   assert.deepEqual(errors, [], 'Console errors.');
-  const report = { mode: desktop ? 'desktop' : 'web', offline: desktop, projects: projects.length, photographs: projects.reduce((count, project) => count + project.photos.length, 0), layouts, fullViewportMap: true, projectFilters: true, preservedOverviewFilters: true, departmentClickNavigation: true, departmentProjectsTogether: true, mobileResultsAutoCollapse: desktop ? null : true, projectGeographicCoverage: true, territoryScopedEvidence: true, descriptionsVisible: true, directProjectLinks: true, browserHistory: true, keyboardFocus: true, bundledContentIgnoresOldLocalEdits: true, mouseMapSelection: desktop ? null : true, mapPinchZoom, photoViewerEnabled: PHOTO_VIEWER_ENABLED, remoteImageRequests, remoteRequests, exceptions, screenshots: desktop ? null : work };
-  await writeFile(path.join(desktop ? path.join(root, 'release') : work, desktop ? 'verificacion-sin-conexion.json' : 'report.json'), JSON.stringify(report, null, 2) + '\n');
+  const report = { mode: 'web', projects: projects.length, photographs: projects.reduce((count, project) => count + project.photos.length, 0), layouts, fullViewportMap: true, projectFilters: true, preservedOverviewFilters: true, departmentClickNavigation: true, departmentProjectsTogether: true, mobileResultsAutoCollapse: true, projectGeographicCoverage: true, territoryScopedEvidence: true, descriptionsVisible: true, directProjectLinks: true, browserHistory: true, keyboardFocus: true, bundledContentIgnoresOldLocalEdits: true, mouseMapSelection: true, mapPinchZoom, photoViewerEnabled: PHOTO_VIEWER_ENABLED, remoteImageRequests, remoteRequests, exceptions, screenshots: work };
+  await writeFile(path.join(work, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   console.log('General map, project filters, preserved detail maps, activities, images and navigation passed.');
   console.log(JSON.stringify(report, null, 2));
   await send('Browser.close').catch(() => {});

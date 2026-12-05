@@ -1,6 +1,6 @@
 # Nuestra Labor 2026 · ASONOG
 
-Presentación de resultados institucionales en React + Vite, con una aplicación portátil para Windows. Incluye un mapa general a pantalla completa con filtros por proyecto y actividad, y detalles de proyecto con su propio mapa, actividades, logros y galerías. Todo el contenido se prepara manualmente en el proyecto y se distribuye junto con la aplicación.
+Presentación web de resultados institucionales en React + Vite. Incluye un mapa general a pantalla completa con filtros por proyecto y actividad, y detalles de proyecto con su propio mapa, actividades, logros y galerías. Todo el contenido se prepara manualmente en el proyecto y se distribuye junto con la aplicación.
 
 El estado actual de la interfaz y los ajustes manuales están documentados en [CAMBIOS.md](CAMBIOS.md). El código contiene las vistas actuales y el visor de fotografías opcional, que se activa desde `src/config.js`.
 
@@ -93,7 +93,7 @@ Los títulos usan `--font-size-hero` y `--font-size-section`. Las variantes glob
 
 Para un cambio compartido, modifica una variable global. Para uno particular, edita el selector del archivo correspondiente y reutiliza `var(--nombre)`; si necesitas un valor compartido nuevo, decláralo en `variables.css`. Los estilos del proyecto usan clases explícitas, sin módulos CSS ni valores de color repetidos fuera de las variables. Los estilos en línea se reservan para el encuadre de imágenes, las transformaciones calculadas del visor y las variables de posición del cursor en el mapa de inicio.
 
-Edita los archivos de `src/` y vuelve a compilar para actualizar `dist/` o el ejecutable.
+Edita los archivos de `src/` y vuelve a compilar para actualizar `dist/`.
 
 ## Completar los resultados manualmente
 
@@ -155,11 +155,11 @@ Copia las fotografías a una carpeta de `public/`. Por ejemplo, `public/FotosPro
 
 `mapThumbnails` separa las miniaturas en tres grupos por departamento: `cover` para la portada, `interactive` para el mapa con filtros y `detail` para los mapas dentro de cada proyecto. La portada conserva sus imágenes; los otros grupos están vacíos hasta que se elijan sus fotografías. Cada mapa usa únicamente su grupo. Si una entrada está vacía, falta o falla su carga, se muestra el color del departamento. En los mapas interactivo y de detalle, el verde señala los departamentos con proyectos y el resto aparece en gris. Estas miniaturas no forman parte de las galerías ni de sus conteos.
 
-`$schema` apunta al esquema local que ofrece autocompletado, nombres de departamentos y avisos de estructura en editores compatibles. La preparación y las pruebas también validan los datos. La aplicación genera internamente la vista territorial de la portada a partir de los proyectos; no hay que mantener otra lista de resultados por departamento.
+`$schema` apunta al esquema local que ofrece autocompletado, nombres de departamentos y avisos de estructura en editores compatibles. Las pruebas también validan los datos. La aplicación genera internamente la vista territorial de la portada a partir de los proyectos; no hay que mantener otra lista de resultados por departamento.
 
 El respaldo previo a esta migración está en [content-antes-de-organizar-por-proyectos-2026-11-18.json](docs/registros/content-antes-de-organizar-por-proyectos-2026-11-18.json).
 
-La aplicación muestra los datos incluidos en su compilación. Después de editar el contenido, vuelve a compilar la versión web o el ejecutable.
+La aplicación muestra los datos incluidos en su compilación. Después de editar el contenido, ejecuta `npm.cmd run build` para actualizar `dist/`.
 
 ## Recorrido
 
@@ -174,42 +174,21 @@ La aplicación muestra los datos incluidos en su compilación. Después de edita
 - En móvil y tableta los filtros aparecen sobre el mapa y «Ver proyectos» despliega una lista compacta de accesos a los detalles.
 - El mapa general utiliza `#/mapa`; `#/proyectos` sigue siendo compatible. Los enlaces `#/proyectos/<identificador>/mapa` conservan el acceso directo al detalle y funcionan con recarga e historial.
 - Los enlaces de detalle admiten `?departamento=Choluteca` para abrir su evidencia territorial. La vista conjunta de los proyectos de un departamento utiliza `#/departamentos/<nombre>/proyectos`.
-- El JSON continúa organizado por proyecto. La navegación y los archivos locales funcionan también sin conexión.
 
 El visor de fotografías se conserva en `components/photos/PhotoViewer.jsx`, sus componentes auxiliares, `hooks/usePhotoViewer.js` y `styles/viewer.css`. Para reactivarlo, cambia `PHOTO_VIEWER_ENABLED` de `false` a `true` en `src/config.js`; volverán la apertura al hacer clic, el zoom, las miniaturas y la navegación por fotografías.
-
-## Windows sin conexión
-
-```powershell
-npm.cmd run build:exe
-npm.cmd run check:desktop
-```
-
-El archivo `release/ASONOG-proyectos-2026.exe` funciona en Windows 10/11 de 64 bits. Incluye su navegador, cartografía, fuentes, fotos y miniaturas. Basta con copiar ese ejecutable al equipo de destino.
-
-`npm run dev` sirve el proyecto con Vite y conserva los enlaces escritos en `src/content.json`. Las URL externas se utilizan directamente al mostrar las imágenes en la versión web.
-
-`prepare:offline` valida el contenido y las imágenes locales, y prepara las fuentes y licencias. Este paso conserva `mapThumbnails`, las rutas de `photos[].src` y `thumbnail` exactamente como los escribiste: no descarga imágenes ni reescribe `content.json`. Para generar el ejecutable sin conexión, las fotografías y miniaturas pueden estar en cualquier carpeta de `public/`, con rutas desde la raíz: por ejemplo, `public/FotosProyectos/taller.png` se escribe como `/FotosProyectos/taller.png`. Las imágenes pueden estar incrustadas como datos. Si encuentra una URL externa, indica qué ruta debes preparar manualmente.
-
-Consulta [USO-SIN-CONEXION.md](USO-SIN-CONEXION.md) para distribuir y actualizar el programa.
 
 ## Comprobación
 
 ```powershell
 npm.cmd test
 npm.cmd run check:ui
-npm.cmd run check:desktop
 ```
 
 Las pruebas revisan los datos, la agrupación de proyectos, sus rutas, la cobertura del mapa, cinco tamaños de pantalla, fotografías, gestos y foco de teclado. También comprueban que el contenido incluido prevalece sobre datos locales de versiones anteriores y que el recorrido solo muestra resultados.
 
 La navegación se verifica con el recorrido Inicio → Mapa general → Detalle del proyecto. Las pruebas comprueban el tamaño del mapa, los filtros combinados, la deselección del departamento al volver sin perder los filtros, los mapas del detalle, los enlaces directos, la recarga, el historial y la selección de departamentos.
 
-`check:ui` utiliza un navegador Chromium oculto con perfil temporal; por defecto Microsoft Edge en Windows. Puedes elegir otro ejecutable con `ASONOG_TEST_BROWSER`. Las capturas web se guardan en una carpeta temporal. `check:desktop` desactiva la red y guarda el informe en `release/verificacion-sin-conexion.json`. Se conserva el comando `node scripts/check-desktop.mjs`.
-
-Las capturas y la selección física mediante ratón y pinza se verifican en el navegador web. La ventana oculta de Electron comprueba carga de datos e imágenes, distribución, enlaces, selección de departamentos y teclado; los campos `mouseMapSelection` y `mapPinchZoom` quedan en `null` porque esa ventana no ofrece una superficie fiable para esas entradas físicas.
-
-El plegado automático de la lista al cambiar a una pantalla estrecha se comprueba en web. En Electron oculto se verifica el botón de despliegue; `mobileResultsAutoCollapse` queda en `null` porque los avisos de media query pueden esperar un fotograma visible.
+`check:ui` usa Microsoft Edge en modo sin interfaz con un perfil temporal. Puedes elegir otro navegador Chromium con `ASONOG_TEST_BROWSER`. Las capturas y el informe se guardan en una carpeta temporal.
 
 ## Cartografía y fuentes
 

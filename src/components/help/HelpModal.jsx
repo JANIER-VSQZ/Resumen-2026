@@ -20,7 +20,6 @@ export default function HelpModal({ onClose }) {
         <p>Dentro del visor, las flechas cambian de fotografía y Esc vuelve al proyecto.</p>
         <p>En el visor, desliza para cambiar de fotografía o toca una miniatura. Puedes ampliar con los controles o con dos dedos.</p>
       </>}
-      <p>El mapa, las fuentes y las fotografías incluidas funcionan sin conexión.</p>
     </Modal>
   );
 }
