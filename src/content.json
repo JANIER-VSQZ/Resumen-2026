@@ -646,8 +646,12 @@
               "id": "cbm-CHO-Proyecto-1-foto-1",
               "featured": false
             }
-          ]
+          ],
+          "videos" : {
+            "srcVideo" : "https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1013490647884126%2F&show_text=false&width=560&t=0"
+          }
         }
+        
       ]
     },
     {
