@@ -161,13 +161,6 @@
   --size-42: 42px;
   --size-44: 44px;
   --size-52: 52px;
-  /* Ancho de referencia de 500 px a 1440 px, proporcional en pantallas mayores. */
-  --project-info-width: clamp(
-    20rem,
-    calc(340px + (100vw - 1200px) * 2 / 4),
-    calc(100vw * 450 / 1440)
-  );
-  --project-gallery-columns: 2;
   --project-photo-ratio: 4 / 3;
 }
 
@@ -189,11 +182,5 @@
     --cover-map-float-tilt: .3deg;
     --font-size-hero: clamp(40px, 10.5vw, 62px);
     --font-size-section: var(--font-size-26);
-  }
-}
-
-@media (max-width: 540px) {
-  :root {
-    --project-gallery-columns: 1;
   }
 }

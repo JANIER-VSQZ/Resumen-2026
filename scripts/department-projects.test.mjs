@@ -64,3 +64,33 @@ test('shared activity details appear only in their first department', () => {
   assert.match(secondary, /Volver al mapa/);
   assert.doesNotMatch(secondary, /data-project-detail=/);
 });
+
+test('project information pairs activities and achievements in separate cards', () => {
+  const source = project('a', 'Proyecto A');
+  const territory = source.departments[0];
+  territory.summary = 'RESUMEN TERRITORIAL';
+  territory.activities.push('SEGUNDA ACTIVIDAD', 'TERCERA ACTIVIDAD');
+  territory.achievements.push('SEGUNDO LOGRO', 'TERCER LOGRO');
+  territory.photos.push({ src: '/assets/segunda.jpg' });
+  const catalog = buildProjectCatalog([source]);
+  const html = renderToStaticMarkup(React.createElement(DepartmentProjectsPage, {
+    department: 'Choluteca', projects: getDepartmentProjects(catalog, 'Choluteca'), period: '2026', features,
+  }));
+
+  const headings = [...html.matchAll(/<h5>([^<]+)<\/h5>/g)].map(match => match[1]);
+  assert.deepEqual(headings, ['Resumen', 'Lugares de intervención', 'Actividades', 'Actividades', 'Logros', 'Logros']);
+  const lists = [...html.matchAll(/<ol class="project-card-items" start="(\d+)">(.*?)<\/ol>/gs)];
+  assert.deepEqual(lists.map(match => Number(match[1])), [1, 3, 1, 3]);
+  assert.deepEqual(lists.map(match => [...match[2].matchAll(/<li><p>([^<]+)<\/p><\/li>/g)].map(item => item[1])), [
+    ['ACTIVIDAD Proyecto A', 'SEGUNDA ACTIVIDAD'],
+    ['TERCERA ACTIVIDAD'],
+    ['LOGRO Proyecto A', 'SEGUNDO LOGRO'],
+    ['TERCER LOGRO'],
+  ]);
+  assert.match(html, /RESUMEN TERRITORIAL/);
+  assert.match(html, /<li>Centro<\/li>/);
+  assert.equal((html.match(/data-carousel-copy="(?:before|after)"/g) || []).length, 2);
+  assert.doesNotMatch(html, /aria-label="(?:Pausar|Reanudar) avance automático"/);
+  assert.match(html, /aria-label="Fotografía anterior"/);
+  assert.match(html, /aria-label="Fotografía siguiente"/);
+});

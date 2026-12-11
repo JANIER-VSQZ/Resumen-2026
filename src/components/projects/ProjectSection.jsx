@@ -5,9 +5,8 @@ import ProjectGallery from './ProjectGallery';
 export default function ProjectSection({ project, period, location, headingLevel = 3, onOpenPhoto, projectTitleId }) {
   const id = useId();
   const Heading = 'h' + headingLevel;
-  console.log(project);
   return (
-    <article className="project-section " aria-labelledby={id + '-title'} data-project={project.id}>
+    <article className="project-section" aria-labelledby={id + '-title'} data-project={project.id}>
       <header className="project-heading project-map-heading">
         {projectTitleId && <h2 className="page-title project-nav-title" id={projectTitleId}>{project.name}</h2>}
 
@@ -16,7 +15,7 @@ export default function ProjectSection({ project, period, location, headingLevel
       </header>
       <div className="project-layout">
         <ProjectGallery photos={project.photos} id={id + '-gallery'} onOpenPhoto={onOpenPhoto} />
-        <ProjectInformation project={project} />
+        <ProjectInformation project={project} id={id + '-info'} />
       </div>
       {project.videos?.srcVideo && (
         <section className="video-layout" aria-label={'Video de ' + project.name}>

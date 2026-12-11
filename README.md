@@ -55,7 +55,7 @@ Para realizar cambios puntuales:
 | Mapa general, filtros y accesos a proyectos | `pages/ProjectsPage.jsx` | `styles/map-explorer.css` |
 | Detalle del proyecto y su mapa | `pages/MapPage.jsx` | `styles/project-navigation.css` |
 | Totales de actividades y fotografías | `projects.js` y `pages/MapPage.jsx` | `styles/project-navigation.css` |
-| Tarjeta de información a la derecha | `components/projects/ProjectInformation.jsx` | `styles/projects.css` |
+| Tarjetas de información del proyecto | `components/projects/ProjectInformation.jsx` | `styles/projects.css` |
 | Distribución de los proyectos | `components/projects/ProjectSection.jsx` | `styles/projects.css` |
 | Galería y tarjetas de fotografías | `components/projects/ProjectGallery.jsx` y `components/photos/GalleryPhoto.jsx` | `styles/gallery.css` |
 | Descripción debajo de cada fotografía | `components/photos/GalleryPhoto.jsx` | `styles/gallery.css` |
@@ -80,7 +80,7 @@ Los valores compartidos están agrupados en `src/styles/variables.css`, dentro d
 - Esquinas: `--radius-10`, `--radius-16`, `--radius-pill`, etc.
 - Bordes y efectos: `--color-border`, `--border-default`, `--shadow`, `--focus-ring` y `--duration-fast`.
 - Distribución: `--page-gutter`, `--header-gutter`, `--footer-gutter` y tamaños compartidos como `--size-40`.
-- Proyectos: `--project-info-width` (ancho de la tarjeta), `--project-gallery-columns` (columnas de fotografías) y `--project-photo-ratio` (proporción de las imágenes).
+- En proyectos, `--project-photo-ratio` controla la proporción de las fotos en pantallas pequeñas. La distribución de los carruseles se define en `styles/projects.css`.
 - Portada y mapa interactivo: sus títulos aparecen en la esquina superior izquierda, usan `--font-size-hero` y dejan el ancho disponible al mapa. Los logotipos se sitúan en la parte inferior; `--cover-logo-width` controla su tamaño. El detalle conserva el logotipo en la cabecera. Los títulos usan el peso 800.
 - Títulos del recorrido: `.map-explorer-heading h1` y `.project-page-nav .project-nav-title` controlan los títulos del mapa general y los detalles.
 - Flotación del mapa de inicio: `--cover-map-float-duration` (duración del ciclo), `--cover-map-float-distance` (desplazamiento), `--cover-map-float-tilt` (inclinación) y las variables `--cover-map-elevation-shadow` y `--cover-map-ground-*` (sombras). El movimiento es más suave en móvil y se desactiva cuando el sistema solicita movimiento reducido.

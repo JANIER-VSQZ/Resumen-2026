@@ -1,41 +1,5 @@
 /* Galerías de proyecto, tarjetas fotográficas y estados sin imágenes. */
 
-.gallery-section {
-  grid-area: gallery;
-  min-width: 0;
-}
-
-.gallery-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-12);
-  margin-bottom: var(--space-14);
-}
-
-.gallery-heading h4 {
-  margin: 0;
-  font-size: var(--font-size-info-heading);
-  line-height: 1.4;
-}
-
-.gallery-count {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  color: var(--color-dark);
-  font-size: var(--font-size-info-small);
-  white-space: nowrap;
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(var(--project-gallery-columns), minmax(0, 1fr));
-  align-items: start;
-  gap: var(--space-14);
-}
-
 .gallery-img {
   display: flex;
   flex-direction: column;
@@ -56,14 +20,17 @@
 
 .gallery-img:hover {
   border-color: var(--color-green-dark);
-  box-shadow: var(--shadow);
+}
+
+.gallery-img:focus-visible {
+  outline-offset: -3px;
 }
 
 .photo-frame {
   display: block;
   position: relative;
   flex: none;
-  aspect-ratio: var(--project-photo-ratio);
+  aspect-ratio: 16 / 10;
   min-height: 0;
   width: 100%;
   overflow: hidden;
@@ -263,8 +230,8 @@
     border-radius: var(--radius-9);
   }
 
-  .gallery-grid {
-    gap: var(--space-10);
+  .photo-frame {
+    aspect-ratio: var(--project-photo-ratio);
   }
 
   .photo-caption {
