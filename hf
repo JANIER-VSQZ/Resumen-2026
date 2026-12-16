@@ -1,0 +1,185 @@
+[33mcommit 4324e6b9ad83a7bb511b6bd4615a270161986711[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32motroMapa[m[33m)[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Fri Dec 11 13:39:05 2026 -0600
+
+    Cambios en la forma de presentar la informacion
+
+[33mcommit a7fd67e520bf365d7f5b071eea20a60723a65c3e[m[33m ([m[1;31morigin/Main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mMain[m[33m)[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Mon Dec 7 14:34:31 2026 -0600
+
+    Borrando vsCounter
+
+[33mcommit b614806c7bf5f9f3a1d997a182ab57b3da07757f[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Mon Dec 7 14:33:26 2026 -0600
+
+    video de CBM
+
+[33mcommit 26d0ef72b2f3c84f63536b25d93b6451fa531126[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Fri Dec 4 23:10:21 2026 -0600
+
+    quitando lineas de codigo
+
+[33mcommit f020f9322d48eda19bd224c7aa78c21e1397bcba[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Tue Dec 1 17:00:30 2026 -0600
+
+    cambios en el diseño del panel lateral y el video
+
+[33mcommit 6f813aa09eeccb370b29a3ff6e1823f5557b9357[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Tue Dec 1 16:04:20 2026 -0600
+
+    informacion scp-ppm
+
+[33mcommit d5751f171b457afc4baec04ea10c5feb5de268cf[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Tue Dec 1 13:39:10 2026 -0600
+
+    informacion henry boll
+
+[33mcommit 4caf3053c5f6bcbe16d6b482f49720284143bb08[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Mon Nov 30 09:51:43 2026 -0600
+
+    Cambios en como se muestra la informacion de proyectos con multiples departamentos
+
+[33mcommit 80b074e2342a1d088548e3768d2c1146e2a589d7[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Thu Nov 26 13:06:28 2026 -0600
+
+    Cambios en la presentacion de video
+
+[33mcommit 6333f27c530c038f3b2c791cd32383939689cee4[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Thu Nov 26 11:22:35 2026 -0600
+
+    añadi background de imagen en los heros
+
+[33mcommit 0940ff2e010726078d53836ff0c767579a3b330c[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Thu Nov 26 08:30:54 2026 -0600
+
+    Cambios en informacion de proyectos, CBM e Inkota
+
+[33mcommit 1f4ef3418777dc264a85f0161d9472f4e2897049[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Thu Nov 26 08:09:28 2026 -0600
+
+    cambios en los estilos del hero de detalle
+
+[33mcommit ffe5eca06a20b91bc590ce93f58e56e8868e57d4[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Wed Nov 25 08:08:46 2026 -0600
+
+    Agregue informacion de proyecto CBM-Choluteca
+
+[33mcommit 176c898609f6ed04a98f8d5bce545c1b6e7f8f80[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Mon Nov 23 22:51:30 2026 -0600
+
+    añadi hero panel a las pantallas de detalles (departamento y por proyecto)
+
+[33mcommit 04ee9a0ba5f2236b05baa9bbf1dc73816834e0d6[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Mon Nov 23 21:18:42 2026 -0600
+
+    Respaldo
+
+[33mcommit 14dcdc15e665f2580a1a5d00cfad144c9a19afb8[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Mon Nov 23 11:32:08 2026 -0600
+
+    cambio en presentacion titulo de departemento
+
+[33mcommit 79674172498f7fb587fbc823bb36d7ccc8d43ac6[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Mon Nov 23 11:01:16 2026 -0600
+
+    Cambios en el logo y nueva informacion
+
+[33mcommit d30f8b2dc2f1b3881512526f7caf9b4f6c5fc5a5[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Fri Nov 20 15:19:04 2026 -0600
+
+    Cambio en tamaño de logo
+
+[33mcommit 2fd22ed33ad13604b3b433b9115ee456436d7eca[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Fri Nov 20 15:13:17 2026 -0600
+
+    Intentando subir a vercel
+
+[33mcommit 897467b7d7d75e2a15205e217c50a89e3b9bfe75[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Fri Nov 20 14:57:32 2026 -0600
+
+    Mas correcciones de actions
+
+[33mcommit 46cb5918ce3ebea31b6f2c95c8a849ffe56bef1a[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Fri Nov 20 14:51:53 2026 -0600
+
+    cambiando una r por una R
+
+[33mcommit f0fe0dd704762aee145b747f81d61a290ea4c33f[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Fri Nov 20 14:51:01 2026 -0600
+
+    mas pruebas de actions
+
+[33mcommit 8d9d7bed1edf95fb9e85da47c13d57c716b55a00[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Fri Nov 20 14:45:58 2026 -0600
+
+    corrigiendo errores del workflow actions
+
+[33mcommit f6399d25f4a0c5367d7ac481b9842148c2ca3a8f[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Fri Nov 20 14:41:47 2026 -0600
+
+    prueba action
+
+[33mcommit d73bd235dc824d78934f8a1364d4edbc155e6c7d[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Fri Nov 20 14:34:33 2026 -0600
+
+    añadi video en proyectos
+
+[33mcommit ce9c68070c3a119ed230ebdffbbc714fa088569e[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Fri Nov 20 10:09:53 2026 -0600
+
+    informacion proyectos
+
+[33mcommit 568e68943bf5448a0119a33e87345dd6fca850ee[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Thu Nov 19 11:32:42 2026 -0600
+
+    cambios en las fuentes del proyecto
+
+[33mcommit c2a380db4e1ba55d8605611eb07f512c2edb22bc[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Thu Nov 19 08:45:07 2026 -0600
+
+    eliminacion de codigo inutilizado
+
+[33mcommit cdbe9a9b293020f127e3d8b1ba6ac9b9a34712b5[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Thu Nov 19 08:10:42 2026 -0600
+
+    cambio de enfoque a proyectos
+
+[33mcommit 5ca635a64971e60a966513d1d2d13862d10f7879[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Fri Nov 13 09:33:47 2026 -0600
+
+    imagenes en el mapa del cover
+
+[33mcommit d8881554a1250b55d9dfceb5d8d3cae10161096b[m
+Author: JANIER-VSQZ <vasquezjanier31@gmail.com>
+Date:   Thu Nov 12 14:08:07 2026 -0600
+
+    respaldo

@@ -137,7 +137,6 @@ export default function DepartmentProjectsPage({ department, projects: departmen
         <div className="gallery-empty" role="status">
           <FolderOpen size={32} aria-hidden="true" />
           <strong id="department-empty-title">No hay actividades para consultar desde {department}{hasFilters ? ' con estos filtros' : ''}</strong>
-          <p>Las actividades compartidas se muestran en uno de sus departamentos. Desde el listado del mapa puedes ver cada proyecto completo.</p>
           {hasFilters && (
             <button className="back" onClick={onClearFilters}>
               Limpiar filtros

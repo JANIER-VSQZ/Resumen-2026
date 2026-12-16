@@ -31,9 +31,8 @@ export function filterProjectCatalog(projects, filters, includeEntry = () => tru
   }).filter(project => project.entries.length);
 }
 
-// Cada actividad principal aparece en la ficha del primer departamento de su bloque.
+// Las intervenciones compartidas aparecen en todos los departamentos que abarcan.
 export function getDepartmentProjects(projects, department, filters = {}) {
-  return filterProjectCatalog(projects, filters, entry => entry.departments[0] === department);
-  /*const entry = project.entries.find(entry => entry.departments.includes(department));
-    return summarizeProject(project, [entry]);*/
+  // return filterProjectCatalog(projects, filters, entry => entry.departments[0] === department);
+  return filterProjectCatalog(projects, filters, entry => entry.departments.includes(department));
 }
