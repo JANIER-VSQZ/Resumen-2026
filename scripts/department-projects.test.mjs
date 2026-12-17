@@ -7,10 +7,11 @@ import { createServer } from 'vite';
 import { prepareMap } from '../src/geometry.js';
 import { buildProjectCatalog, getDepartmentProjects } from '../src/projects.js';
 
-let server, DepartmentProjectsPage, features;
+let server, DepartmentProjectsPage, MapPage, features;
 before(async () => {
   server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, watch: { ignored: ['**/release/**', '**/dist/**'] } } });
   DepartmentProjectsPage = (await server.ssrLoadModule('/src/pages/DepartmentProjectsPage.jsx')).default;
+  MapPage = (await server.ssrLoadModule('/src/pages/MapPage.jsx')).default;
   features = prepareMap(JSON.parse(await readFile(new URL('../src/assets/honduras-departments.json', import.meta.url), 'utf8')));
 });
 after(async () => { await server?.close(); });
@@ -60,6 +61,22 @@ test('shared activity details appear in every covered department', () => {
     assert.match(html, /Comayagua · Intibucá/);
     assert.match(html, /OTRO TERRITORIO Proyecto A/);
     assert.doesNotMatch(html, /ACTIVIDAD Proyecto A/);
+  }
+});
+
+test('project videos render only in the project view', () => {
+  const source = project('a', 'Proyecto A');
+  source.departments[0].videos = { srcVideo: '/video-del-proyecto' };
+  const catalog = buildProjectCatalog([source]);
+  const props = { period: '2026', features };
+  const html = renderToStaticMarkup(React.createElement(DepartmentProjectsPage, {
+    ...props, department: 'Choluteca', projects: getDepartmentProjects(catalog, 'Choluteca'),
+  }));
+  assert.doesNotMatch(html, /<iframe\b|Video del proyecto/);
+
+  for (const department of [undefined, 'Choluteca']) {
+    const detail = renderToStaticMarkup(React.createElement(MapPage, { ...props, project: catalog[0], department }));
+    assert.match(detail, /<iframe class="project-video" src="\/video-del-proyecto"/);
   }
 });
 

@@ -103,7 +103,15 @@ export default function MapPage({ project, period, features, thumbnails = {}, de
         </div>
         <div className="project-list">
           {visibleEntries.map(({ id, project: record, departments: coverage }, index) => (
-            <ProjectSection key={id} project={record} period={period} location={selectedDepartment ? selectedDepartment : coverage.join(" · ")} onOpenPhoto={onOpenPhoto} projectTitleId={embedded && index === 0 ? titleId : undefined} />
+            <ProjectSection
+              key={id}
+              project={record}
+              period={period}
+              location={selectedDepartment ? selectedDepartment : coverage.join(" · ")}
+              onOpenPhoto={onOpenPhoto}
+              projectTitleId={embedded && index === 0 ? titleId : undefined}
+              showVideo={!embedded}
+            />
           ))}
         </div>
       </section>

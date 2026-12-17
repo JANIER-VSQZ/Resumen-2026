@@ -2,7 +2,7 @@ import React, { useId } from 'react';
 import ProjectInformation from './ProjectInformation';
 import ProjectGallery from './ProjectGallery';
 
-export default function ProjectSection({ project, period, location, headingLevel = 3, onOpenPhoto, projectTitleId }) {
+export default function ProjectSection({ project, period, location, headingLevel = 3, onOpenPhoto, projectTitleId, showVideo = false }) {
   const id = useId();
   const Heading = 'h' + headingLevel;
   return (
@@ -18,7 +18,7 @@ export default function ProjectSection({ project, period, location, headingLevel
         <ProjectInformation project={project} id={id + '-info'} />
       </div>
 
-      {project.videos?.srcVideo && (
+      {showVideo && project.videos?.srcVideo && (
         <section>
           <h2 className='page-title project-nav-title'>Video del proyecto: </h2>
           <section className="video-layout" aria-label={'Video de ' + project.name}>
