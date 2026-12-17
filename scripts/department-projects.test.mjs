@@ -49,20 +49,18 @@ test('a department shows its own activities and one title per project', () => {
   for (const clip of clips) assert.ok(ids.includes(clip));
 });
 
-test('shared activity details appear only in their first department', () => {
+test('shared activity details appear in every covered department', () => {
   const catalog = buildProjectCatalog([project('a', 'Proyecto A')]);
   const renderDepartment = department => renderToStaticMarkup(React.createElement(DepartmentProjectsPage, {
     department, projects: getDepartmentProjects(catalog, department), period: '2026', features, onBack: () => {}, onHome: () => {},
   }));
-  const primary = renderDepartment('Comayagua');
-  assert.match(primary, /Comayagua · Intibucá/);
-  assert.match(primary, /OTRO TERRITORIO Proyecto A/);
-  assert.doesNotMatch(primary, /ACTIVIDAD Proyecto A/);
-
-  const secondary = renderDepartment('Intibucá');
-  assert.match(secondary, /No hay actividades para consultar desde Intibucá/);
-  assert.match(secondary, /Volver al mapa/);
-  assert.doesNotMatch(secondary, /data-project-detail=/);
+  for (const department of ['Comayagua', 'Intibucá']) {
+    const html = renderDepartment(department);
+    assert.match(html, /data-project-detail="a"/);
+    assert.match(html, /Comayagua · Intibucá/);
+    assert.match(html, /OTRO TERRITORIO Proyecto A/);
+    assert.doesNotMatch(html, /ACTIVIDAD Proyecto A/);
+  }
 });
 
 test('project information pairs activities and achievements in separate cards', () => {

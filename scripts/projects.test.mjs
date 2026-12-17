@@ -89,7 +89,7 @@ test('overview filters can show all projects, match an activity across projects 
   assert.deepEqual(filterProjectCatalog([], {}), []);
 });
 
-test('each activity opens in its first listed department and keeps its full coverage', () => {
+test('department results include all matching projects and shared activities', () => {
   const catalog = buildProjectCatalog([
     project({ departments: [
       territory('Choluteca', { axis: 'Formación' }),
@@ -98,7 +98,10 @@ test('each activity opens in its first listed department and keeps its full cove
       territory('Santa Bárbara', { axis: 'Seguimiento' }),
       territory('Copán', { names: ['Copán', 'Lempira', 'Intibucá'], axis: 'Programas Municipales de Transparencia' }),
     ] }),
-    project({ id: 'segundo', departments: [territory('Choluteca', { axis: 'Formación' })] }),
+    project({ id: 'segundo', departments: [
+      territory('Choluteca', { axis: 'Formación' }),
+      territory('Intibucá', { axis: 'Formación' }),
+    ] }),
     project({ id: 'otro-departamento', departments: [territory('La Paz', { axis: 'Formación' })] }),
   ]);
   const result = getDepartmentProjects(catalog, 'Choluteca', { axis: 'Formación' });
@@ -111,8 +114,9 @@ test('each activity opens in its first listed department and keeps its full cove
   const [shared] = getDepartmentProjects(catalog, 'Copán');
   assert.deepEqual(shared.entries.map(entry => entry.project.axis), ['Programas Municipales de Transparencia']);
   assert.deepEqual(shared.departments, ['Copán', 'Intibucá', 'Lempira']);
-  assert.deepEqual(getDepartmentProjects(catalog, 'Lempira'), []);
-  assert.deepEqual(getDepartmentProjects(catalog, 'Intibucá'), []);
+  assert.deepEqual(getDepartmentProjects(catalog, 'Lempira'), [shared]);
+  assert.deepEqual(getDepartmentProjects(catalog, 'Intibucá').map(project => project.id), ['actuah', 'segundo']);
+  assert.deepEqual(getDepartmentProjects(catalog, 'Intibucá', { axis: 'Formación' }).map(project => project.id), ['segundo']);
   assert.deepEqual(getDepartmentProjects(catalog, 'Choluteca', { axis: 'Redes' }), []);
   assert.equal(getDepartmentProjects(catalog, 'Choluteca', { project: 'segundo' }).length, 1);
   assert.deepEqual(getDepartmentProjects(catalog, 'Cortés'), []);
