@@ -17,15 +17,21 @@ export default function ProjectSection({ project, period, location, headingLevel
         <ProjectGallery photos={project.photos} id={id + '-gallery'} onOpenPhoto={onOpenPhoto} />
         <ProjectInformation project={project} id={id + '-info'} />
       </div>
+
       {project.videos?.srcVideo && (
-        <section className="video-layout" aria-label={'Video de ' + project.name}>
-          <div className="video-container">
-            <iframe className="project-video" src={project.videos.srcVideo}
-              title={'Video de ' + project.name}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-              allowFullScreen></iframe>
-          </div>
+        <section>
+          <h2 className='page-title project-nav-title'>Video del proyecto: </h2>
+          <section className="video-layout" aria-label={'Video de ' + project.name}>
+
+            <div className="video-container">
+              <iframe className="project-video" src={project.videos.srcVideo}
+                title={'Video de ' + project.name}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                allowFullScreen></iframe>
+            </div>
+          </section>
         </section>
+
 
 
       )}
